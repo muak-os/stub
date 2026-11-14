@@ -16,6 +16,12 @@ use crate::{error, info};
 // Device path: 20 bytes (vendor media node) + 4 bytes (end node) = 24 bytes
 const DEVICE_PATH_LEN: usize = 24;
 
+static FILE_PTR: AtomicPtr<u8> = AtomicPtr::new(ptr::null_mut());
+static FILE_LEN: AtomicUsize = AtomicUsize::new(0);
+static LOAD_FILE2_PROTOCOL: LoadFile2Protocol = LoadFile2Protocol {
+    load_file: load_file2_callback,
+};
+
 #[repr(C)]
 struct LoadFile2Protocol {
     load_file: unsafe extern "efiapi" fn(
@@ -26,12 +32,6 @@ struct LoadFile2Protocol {
         buffer: *mut u8,
     ) -> Status,
 }
-
-static FILE_PTR: AtomicPtr<u8> = AtomicPtr::new(ptr::null_mut());
-static FILE_LEN: AtomicUsize = AtomicUsize::new(0);
-static LOAD_FILE2_PROTOCOL: LoadFile2Protocol = LoadFile2Protocol {
-    load_file: load_file2_callback,
-};
 
 /// `LoadFile2` callback implementation.
 ///

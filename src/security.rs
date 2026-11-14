@@ -4,13 +4,13 @@ use uefi::CStr16;
 use uefi::runtime::{VariableVendor, get_variable};
 
 /// Returns whether the system is in UEFI Setup Mode.
-#[must_use]
+#[must_use = "callers must branch on the Setup Mode state"]
 pub fn is_setup_mode() -> bool {
     read_bool_variable("SetupMode")
 }
 
 /// Returns whether Secure Boot is enabled.
-#[must_use]
+#[must_use = "callers must branch on the Secure Boot state"]
 pub fn is_secure_boot_enabled() -> bool {
     read_bool_variable("SecureBoot")
 }

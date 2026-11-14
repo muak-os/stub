@@ -2,19 +2,13 @@
 
 #![feature(uefi_std)]
 
-mod loadfile2;
-mod log;
-mod pe;
-mod policy;
-mod security;
-#[cfg(feature = "tpm")]
-mod tpm2;
-mod vars;
-
 use core::slice;
 use std::os::uefi as uefi_std;
 
 use anyhow::{Context as _, Result, anyhow};
+use stub::{info, loadfile2, pe, policy, security, vars};
+#[cfg(feature = "tpm")]
+use stub::{tpm2, warn};
 use uefi::boot::{image_handle, open_protocol_exclusive, set_image_handle};
 use uefi::proto::loaded_image::LoadedImage;
 use uefi::table::set_system_table;

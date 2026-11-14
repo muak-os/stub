@@ -33,7 +33,7 @@ pub(crate) fn export(device_handle: Option<Handle>) {
     super::export_variable(LOADER_DEVICE_PART_UUID, &guid.to_string());
 }
 
-#[must_use]
+#[must_use = "callers need the partition GUID to export it"]
 fn partition_guid(device_path: &DevicePath) -> Option<Guid> {
     device_path.node_iter().find_map(|node| {
         let hard_drive = <&HardDrive>::try_from(node).ok()?;

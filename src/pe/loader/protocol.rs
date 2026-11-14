@@ -12,7 +12,7 @@ use uefi::{Guid, Status};
 ///
 /// The caller must only use this during the boot services phase and must cast the returned pointer
 /// to the protocol matching `guid`.
-#[must_use]
+#[must_use = "callers must handle firmware without the requested protocol"]
 pub(crate) unsafe fn locate_raw(guid: &Guid) -> Option<*mut c_void> {
     let st = system_table_raw()?;
     let st_ptr = st.as_ptr();

@@ -102,7 +102,7 @@ impl<'a> Image<'a> {
 }
 
 /// Returns the section name as a string for diagnostics.
-#[must_use]
+#[must_use = "callers need the section name to report where a failure happened"]
 pub fn section_name(section: &ImageSectionHeader) -> &str {
     str::from_utf8(&section.name)
         .unwrap_or("???")

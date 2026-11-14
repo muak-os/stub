@@ -1,5 +1,8 @@
 //! Boot policy seam.
 
+#[cfg(feature = "muak")]
+mod luks;
+
 use anyhow::Result;
 
 #[cfg(feature = "muak")]
@@ -43,6 +46,3 @@ pub fn cmdline(base: Option<&[u8]>) -> Result<Option<Vec<u8>>> {
 
     Ok(base.map(<[u8]>::to_vec))
 }
-
-#[cfg(feature = "muak")]
-mod luks;

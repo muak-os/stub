@@ -39,7 +39,7 @@ pub(super) fn encode_ucs2(cmdline: &[u8]) -> Result<(*mut u8, u32)> {
 }
 
 /// Strips trailing NUL and ASCII whitespace bytes from a command line.
-#[must_use]
+#[must_use = "callers need the trimmed command line to hand to the kernel"]
 pub(crate) fn strip_trailing_terminators(data: &[u8]) -> &[u8] {
     let end = data
         .iter()
