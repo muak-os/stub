@@ -1,4 +1,4 @@
 [toolchain]
-channel = "nightly-2026-07-31"
-components = ["clippy", "rustfmt", "rust-analyzer", "llvm-tools"]
+channel = "nightly-2026-11-11"
+components = ["rustfmt", "clippy"]
 targets = ["x86_64-unknown-uefi", "aarch64-unknown-uefi"]

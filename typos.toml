@@ -1,0 +1,3 @@
+[default.extend-words]
+# A command line split by a NUL byte (`hel\0lo`).
+hel = "hel"

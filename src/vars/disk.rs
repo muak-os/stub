@@ -1,12 +1,9 @@
 //! Disk-related UEFI variable exports.
 
-use uefi::CStr16;
-use uefi::Guid;
-use uefi::Handle;
 use uefi::boot::open_protocol_exclusive;
-use uefi::cstr16;
 use uefi::proto::device_path::DevicePath;
 use uefi::proto::device_path::media::{HardDrive, PartitionSignature};
+use uefi::{CStr16, Guid, Handle, cstr16};
 
 use crate::info;
 

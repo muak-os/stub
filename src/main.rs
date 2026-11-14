@@ -15,11 +15,10 @@ use core::slice;
 use std::os::uefi as uefi_std;
 
 use anyhow::{Context as _, Result, anyhow};
-use uefi::Guid;
-use uefi::Handle;
 use uefi::boot::{image_handle, open_protocol_exclusive, set_image_handle};
 use uefi::proto::loaded_image::LoadedImage;
 use uefi::table::set_system_table;
+use uefi::{Guid, Handle};
 
 const LINUX_INITRD_GUID: Guid = Guid::parse_or_panic("5568e427-68fc-4f3d-ac74-ca555231cc68");
 

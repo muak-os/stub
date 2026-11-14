@@ -1,8 +1,7 @@
 //! Firmware identity exported through the Boot Loader Interface.
 
-use uefi::CStr16;
-use uefi::cstr16;
 use uefi::system::{firmware_revision, firmware_vendor, uefi_revision};
+use uefi::{CStr16, cstr16};
 
 /// Exports `LoaderFirmwareInfo` and `LoaderFirmwareType`.
 pub(crate) fn export() {

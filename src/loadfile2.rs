@@ -1,8 +1,7 @@
 use core::ffi::c_void;
 use core::mem::MaybeUninit;
-use core::ptr;
-use core::slice;
 use core::sync::atomic::{AtomicPtr, AtomicUsize, Ordering};
+use core::{ptr, slice};
 
 use anyhow::{Context as _, Result};
 use uefi::boot::{self, MemoryType};

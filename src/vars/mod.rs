@@ -3,10 +3,8 @@
 mod disk;
 mod firmware;
 
-use uefi::CStr16;
-use uefi::Guid;
-use uefi::Handle;
 use uefi::runtime::{VariableAttributes, VariableVendor, set_variable, variable_exists};
+use uefi::{CStr16, Guid, Handle};
 
 use crate::{info, warn};
 
