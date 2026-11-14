@@ -18,7 +18,7 @@ rust_version := `grep -oP 'rust-version\s*=\s*"\K[^"]+' Cargo.toml`
 out := `test -f .git && realpath -m "$(git rev-parse --git-common-dir)/../_out" || realpath -m _out`
 registry := env_var_or_default("REGISTRY", "ghcr.io/muak-os")
 tag := env_var_or_default("TAG", "dev")
-toolchain := env_var_or_default("TOOLCHAIN", "ghcr.io/muak-os/toolchain@sha256:c18a288141bf4745151ae83d0d5f05d875a102c5348a12d5ab89fa94b4f1c3a0")
+toolchain := env_var_or_default("TOOLCHAIN", "ghcr.io/muak-os/toolchain@sha256:675909c8c1624c8e85aa9f41cf743b139cd3286c5cfd11515b1e75a88e809275")
 push := env_var_or_default("PUSH", "true")
 
 # Architecture
@@ -53,7 +53,7 @@ dev: (build "--release") oci repack
 [script]
 build release="":
     printf "{{ cyan }}Building UEFI stub ({{ arch }}-unknown-uefi){{ reset }}\n"
-    CARGO_BUILD_SBOM=true cargo build {{ release }} -Z sbom --target {{ arch }}-unknown-uefi --features uefi
+    CARGO_BUILD_SBOM=true cargo build {{ release }} -Z sbom --target {{ arch }}-unknown-uefi --features uefi,console
     printf "{{ green }}Stub built successfully!{{ reset }}\n"
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -114,23 +114,36 @@ repack image=(registry + "/stub:" + tag):
 # Testing
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Run formatting
+# Apply formatting
 format:
     @printf "{{ cyan }}Running formatting{{ reset }}\n"
-    cargo fmt
+    cargo fmt --all
 
-# Run clippy and rustfmt
+# Check formatting and run clippy
 [script]
-lint: format
-    printf "{{ cyan }}Running lints{{ reset }}\n"
-    cargo clippy --all-targets --target {{ arch }}-unknown-uefi --features uefi
-    cargo clippy --all-targets --target {{ arch }}-unknown-uefi --no-default-features --features uefi
+lint:
+    printf "{{ cyan }}Checking formatting{{ reset }}\n"
+    cargo fmt --all -- --check
+    printf "{{ cyan }}Running clippy{{ reset }}\n"
+    cargo clippy --locked --all-targets --target {{ arch }}-unknown-uefi --features uefi,console -- -D warnings
+    cargo clippy --locked --all-targets --target {{ arch }}-unknown-uefi --no-default-features --features uefi -- -D warnings
+
+# Check spelling across the repository
+spell:
+    @printf "{{ cyan }}Checking spelling{{ reset }}\n"
+    typos
+
+# Check dependency policies (e.g., just deny or just deny licenses bans sources)
+deny *checks="advisories bans licenses sources":
+    @printf "{{ cyan }}Checking dependencies: {{ checks }}{{ reset }}\n"
+    cargo deny --locked --all-features check {{ checks }}
 
 # Run tests
 [script]
 test:
     printf "{{ cyan }}Running tests{{ reset }}\n"
     cargo nextest run
+    cargo nextest run --features console
     cargo nextest run --no-default-features
 
 # Run tests with coverage (e.g., just coverage, just coverage --missing)
