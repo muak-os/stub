@@ -2,6 +2,8 @@
 
 #![cfg_attr(feature = "uefi", feature(uefi_std))]
 
+#[cfg(feature = "console")]
+pub mod console;
 pub mod loadfile2;
 pub mod log;
 pub mod pe;

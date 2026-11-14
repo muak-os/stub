@@ -6,9 +6,13 @@ use core::slice;
 use std::os::uefi as uefi_std;
 
 use anyhow::{Context as _, Result, anyhow};
-use stub::{info, loadfile2, pe, policy, security, vars};
+#[cfg(feature = "console")]
+use stub::console;
 #[cfg(feature = "tpm")]
-use stub::{tpm2, warn};
+use stub::tpm2;
+#[cfg(any(feature = "console", feature = "tpm"))]
+use stub::warn;
+use stub::{info, loadfile2, pe, policy, security, vars};
 use uefi::boot::{image_handle, open_protocol_exclusive, set_image_handle};
 use uefi::proto::loaded_image::LoadedImage;
 use uefi::table::set_system_table;
@@ -40,6 +44,23 @@ fn setup_uefi_crate() -> Result<()> {
 /// Entry point for the UEFI stub.
 fn main() -> Result<()> {
     setup_uefi_crate()?;
+
+    #[cfg(feature = "console")]
+    match console::init() {
+        Ok(console_info) => {
+            info!(
+                "Console: policy={:?}, screen={:?}, mode={} ({}x{}), previous={:?}",
+                console_info.policy,
+                console_info.screen,
+                console_info.selected.index,
+                console_info.selected.columns,
+                console_info.selected.rows,
+                console_info.previous
+            );
+            info!("Console: available modes: {:?}", console_info.available);
+        }
+        Err(error) => warn!("Console setup failed, keeping firmware mode: {error}"),
+    }
 
     info!("Stub v{} starting...", env!("CARGO_PKG_VERSION"));
 

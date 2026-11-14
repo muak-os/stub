@@ -39,6 +39,8 @@ object = { version = "0.39", default-features = false, features = ["read", "pe"]
 default = ["tpm", "muak"]
 # UEFI binary support.
 uefi = ["dep:uki"]
+# Select a readable firmware text console mode before logging starts.
+console = []
 # TPM2 PCR measurement of UKI sections.
 tpm = []
 # LUKS key injection from the ESP when TPM sealing is unavailable.

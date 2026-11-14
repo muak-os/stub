@@ -47,7 +47,7 @@ COPY Cargo.lock Cargo.lock
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
   --mount=type=cache,target=/usr/local/cargo/git \
   --mount=type=cache,target=/build/target \
-  cargo +${NIGHTLY} chef cook --release --target ${UEFI_TARGET} --features uefi \
+  cargo +${NIGHTLY} chef cook --release --target ${UEFI_TARGET} --features uefi,console \
   --package stub --recipe-path recipe.json
 
 COPY . .
@@ -58,7 +58,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
   <<EOF
 set -euo pipefail
 
-cargo +${NIGHTLY} build --release --target ${UEFI_TARGET} --features uefi --locked -p stub
+cargo +${NIGHTLY} build --release --target ${UEFI_TARGET} --features uefi,console --locked -p stub
 cp target/${UEFI_TARGET}/release/stub.efi /stub.efi
 EOF
 
