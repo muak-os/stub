@@ -23,9 +23,6 @@ required-features = ["uefi"]
 # Error handling
 anyhow = "1.0"
 
-# Encoding
-base64ct = { version = "1.8", features = ["std"], optional = true }
-
 # Internal
 uki = { git = "https://github.com/muak-os/muak.git", rev = "4e83afaa3a8076f729493771fa2e18dd5387fc16", default-features = false, optional = true }
 
@@ -36,15 +33,13 @@ uefi = "0.40"
 object = { version = "0.39", default-features = false, features = ["read", "pe"] }
 
 [features]
-default = ["tpm", "muak"]
+default = ["tpm"]
 # UEFI binary support.
 uefi = ["dep:uki"]
 # Select a readable firmware text console mode before logging starts.
 console = []
 # TPM2 PCR measurement of UKI sections.
 tpm = []
-# LUKS key injection from the ESP when TPM sealing is unavailable.
-muak = ["tpm", "dep:base64ct"]
 
 [lints.cargo]
 unused_dependencies = "deny"

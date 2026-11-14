@@ -11,13 +11,6 @@ const PCR_INDEX: u32 = 11;
 /// Prefix of an `EFI_TCG2_EVENT`: `u32` size field + 14-byte `EFI_TCG2_EVENT_HEADER`.
 const PCR_EVENT_PREFIX_LEN: usize = 18;
 
-/// Returns whether the EFI TCG2 protocol is available (TPM2 present).
-#[must_use = "callers must branch on TPM2 availability"]
-pub fn is_available() -> bool {
-    boot::locate_handle_buffer(SearchType::ByProtocol(&Tcg::GUID))
-        .is_ok_and(|handles| !handles.is_empty())
-}
-
 /// Measures a UKI section into PCR#11 via the EFI TCG2 protocol.
 ///
 /// # Errors
